@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>change background</title>
+</head>
+<body>
+    <h1>change background</h1>
+    <button onclick="backroundChange(
+
+    )" type="button"> change background</button>
+    <script>
+        const color = ["red","yellow","blue","orenge","teal"];
+        let i = 0; 
+        function backroundChange (){
+            document.body.style.backgroundColor=color[i];
+            i = Math.floor(Math.random()*color.length);
+            
+           
+        }
+    </script>
+    
+</body>
+</html>
+
