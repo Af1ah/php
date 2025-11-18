@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>january</title>
+</head>
+<body>
+    <label for="date1">enter first year</label>
+    <input type="date" id="date1">
+    <label for="date2">enter second year</label>
+    <input type="date" id="date2">
+    <button onclick="countSundays()">Count Sundays in January</button>
+    <p id="result"></p>
+   <script>
+        function countSundays() {
+            let d1 = document.getElementById("date1").value;
+            let d2 = document.getElementById("date2").value;
+
+            if (!d1 || !d2) {
+                alert("Please select both dates");
+                return;
+            }
+
+            let year1 = new Date(d1).getFullYear();
+            let year2 = new Date(d2).getFullYear();
+
+            if (year1 > year2) {
+                [year1, year2] = [year2, year1]; 
+            }
+
+            let count = 0;
+
+            for (let y = year1; y <= year2; y++) {
+                
+                for (let day = 1; day <= 31; day++) {
+                    let date = new Date(`${y}-01-${day}`);
+                    if (date.getMonth() !== 0) break; 
+                    if (date.getDay() === 0) { 
+                        count++;
+                    }
+                }
+            }
+
+            document.getElementById("result").textContent =
+                `Total Sundays in January from ${year1} to ${year2}: ${count}`;
+        }
+    </script>
+</body>
+</html>
