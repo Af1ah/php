@@ -1,50 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
+
+<!doctype html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>january</title>
+    <meta charset="utf-8">
+    <title>Find years where 1 Jan is Sunday</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        
+        button{padding:6px 10px}
+        #result{margin-top:16px}
+    </style>
 </head>
 <body>
-    <label for="date1">enter first year</label>
-    <input type="date" id="date1">
-    <label for="date2">enter second year</label>
-    <input type="date" id="date2">
-    <button onclick="countSundays()">Count Sundays in January</button>
-    <p id="result"></p>
-   <script>
-        function countSundays() {
-            let d1 = document.getElementById("date1").value;
-            let d2 = document.getElementById("date2").value;
+    <h1>Find years where 1 Jan is Sunday</h1>
 
-            if (!d1 || !d2) {
-                alert("Please select both dates");
+    <form onsubmit="findyear();return false;">
+        <label>Start year: <input type="number" id="startYear"  min="1" max="9999"></label>
+        <label>End year: <input type="number" id="endYear"  min="1" max="9999"></label>
+        <input type="submit" value="Find">
+    </form>
+ 
+   <output id="out"></output>
+
+    <script>
+      
+        function janFirstSundays(start, end) {
+            const matches = [];
+            for (let y = start; y <= end; y++) {
+               
+                const d = new Date(y, 0, 1);
+                if (d.getDay() === 0) matches.push(y);
+            }
+            return matches;
+        }
+
+        function findyear () {
+            const startEl = document.getElementById('startYear');
+            const endEl = document.getElementById('endYear');
+            const out = document.getElementById('out');
+
+            const start = parseInt(startEl.value);
+            const end = parseInt(endEl.value);
+
+            
+            if (!Number.isFinite(start) || !Number.isFinite(end)) {
+                out.textContent = 'Please enter valid numeric years.';
                 return;
             }
-
-            let year1 = new Date(d1).getFullYear();
-            let year2 = new Date(d2).getFullYear();
-
-            if (year1 > year2) {
-                [year1, year2] = [year2, year1]; 
+            if (start > end) {
+                out.textContent = 'Start year must be less than or equal to end year.';
+                return;
             }
+            
 
-            let count = 0;
-
-            for (let y = year1; y <= year2; y++) {
-                
-                for (let day = 1; day <= 31; day++) {
-                    let date = new Date(`${y}-01-${day}`);
-                    if (date.getMonth() !== 0) break; 
-                    if (date.getDay() === 0) { 
-                        count++;
-                    }
-                }
+            const years = janFirstSundays(start, end);
+            if (years.length === 0) {
+                out.textContent = `No years between ${start} and ${end} have 1 January on a Sunday.`;
+            } else {
+                out.innerHTML = `<b>${years.length} years found:</b> <br>` + years.join(', ');
             }
-
-            document.getElementById("result").textContent =
-                `Total Sundays in January from ${year1} to ${year2}: ${count}`;
-        }
+        };
     </script>
 </body>
 </html>
